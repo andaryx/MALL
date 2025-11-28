@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenket</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    :root {
+      --clr-background: #272727;
+      --clr-main-box: #000000;
+      --clr-input-field: #ffffff;
+      --clr-text-dark: #1e1e1e;
+      --clr-accent: #f89e47;
+      --transition-speed: 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* RESET */
+    body {
+      background-color: var(--clr-background);
+      color: rgb(0, 0, 0);
+      margin: 0;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+    }
+
+    /* HERO */
+    .hero-section {
+      position: relative;
+      height: 60vh;
+      background: linear-gradient(3deg, #1E1E1E 0%, #3C3C3C 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 5px solid #3d3d3d;
+    }
+
+    
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+    }
+
+    .retro-text {
+     text-shadow: 9px 12px 9px var(--clr-text-dark);
+    }
+
+    .title {
+      font-size: 4rem;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    
+    /* O NÁS */
+    .about-section {
+      background-color: #f0f7f8;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1rem; 
+    }
+
+    /* PRODUKTY */
+    .products-section {
+      padding: 50px 0;
+      background: #272727;
+      text-align: center;
+    }
+
+    .products-section .section-title {
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      justify-items: center;
+      padding: 0 20px;
+    }
+
+    .product-card {
+      background-color: white;
+      border: 2px solid #222;
+      border-radius: 15px;
+      width: 220px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      color: black;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 70%;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+
+    .product-name {
+      direction: rtl;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 5px 0 0 0;
+      color: #222;
+    }
+
+    .product-price {
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #df730e;
+      margin: 0;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--clr-text-dark);
+      color: white;
+      padding: 40px 20px 10px;
+      margin-top: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-contact, .footer-social, .footer-links {
+      width: 30%;
+      min-width: 250px;
+      margin-bottom: 20px;
+    }
+
+    .footer-contact a {
+      color: var(--clr-accent);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .footer-contact .note {
+      font-size: 0.8rem;
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+
+    .footer-social h3, .footer-links h3 {
+      margin-bottom: 15px;
+      color: var(--clr-accent);
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li a {
+      color: white;
+      text-decoration: none;
+      line-height: 1.8;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 24px;
+      margin-right: 15px;
+      transition: color 0.2s;
+    }
+
+    .social-icons a:hover {
+      color: var(--clr-accent);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.8rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .title { font-size: 3rem; }
+      .footer-container { flex-direction: column; }
+      .footer-contact, .footer-social, .footer-links { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO SEKCIÁ -->
+  <header class="hero-section">
+    <div class="header-overlay"></div>
+    <div class="hero-content">
+      <p class="subtitle retro-text"> <strong><em>Welcome in this website name this website is zenke new ebay</em></strong> </p>
+      <h1 class="title retro-text">zenke </h1>
+    </div>
+  </header>
+
+  <!-- HLAVNÝ OBSAH -->
+  <main>
+    <!-- PRODUKTY -->
+    <section class="products-section">
+      <h2 class="section-title retro-text">NAŠE PRODUKTY</h2>
+      <div class="products-grid">
+        
+        <!-- PRODUKT 1 -->
+        <a href="postel.html" class="product-card">
+          <img src="https://www.ikea.com/cz/cs/images/products/idanaes-calounena-postel-4-ulozne-dily-gunnared-tmave-seda__1101397_pe866657_s5.jpg?f=m" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">Biela posteľ</h3>
+          <p class="product-price">€199.99</p>
+        </a>
+
+        <!-- PRODUKT 2 -->
+        <a href="blackoutzavesy.html" class="product-card">
+          <img src="https://www.mklozkoviny.sk/data/cache/thumb_724-964-24/products/40037/741bf015e685765d17dc7e4d76f744bc/blackout-zavesy-elias-cerna-rasici-stuha-1697606889.jpg?s=e016efd7d6e8966f25c1d81e005dc8fc" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">blackout závesy</h3>
+          <p class="product-price">€79,99</p>
+        </a>
+
+        <!-- PRODUKT 3 -->
+        <a href="stolik.html" class="product-card">
+          <img src="https://www.estilofina.sk/images/stories/virtuemart/product/dizajnovy-nocny-stolik-laibah-50-cm-antracitovy-1.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">nočný stolik</h3>
+          <p class="product-price">€170</p>
+        </a>
+
+        <!-- PRODUKT 4 -->
+        <a href="lampa.html" class="product-card">
+          <img src="https://www.abcinterier.sk/wp-content/uploads/2017/11/no%C4%8Dn%C3%A9-lampy.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">lampa</h3>
+          <p class="product-price">€69.99</p>
+        </a>
+
+        <!-- PRODUKT 5 -->
+        <a href="dvere.html" class="product-card">
+          <img src="https://www.pramos.cz/uloziste/media/obrazky-prakticky-radce/plastove-vchodove-dvere--282-29-113.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">vonkajšie dvere</h3>
+          <p class="product-price">€1800</p>
+        </a>
+
+        <!-- PRODUKT 6 -->
+        <a href="tv.html" class="product-card">
+          <img src="https://cdn.mos.cms.futurecdn.net/joPQfT645MoAv2CeDDpxkb.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">tv</h3>
+          <p class="product-price">€1500</p>
+        </a>
+
+        <!-- PRODUKT 7 -->
+        <a href="vaza.html" class="product-card">
+          <img src="https://decorexpro.com/images/article/orig/2018/09/napolnye-vazy-v-interere-vidy-i-tonkosti-vybora-10.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">váza</h3>
+          <p class="product-price">€30.99</p>
+        </a>
+
+        <!-- PRODUKT 8 -->
+        <a href="gauč.html" class="product-card">
+          <img src="https://nabytok4youcz.b-cdn.net/wp-content/uploads/2023/03/gauc-v-tvare-l.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">gauč</h3>
+          <p class="product-price">€2000</p>
+        </a>
+
+        <!-- PRODUKT 9 -->
+        <a href="table.html" class="product-card">
+          <img src="https://i.pinimg.com/originals/27/aa/75/27aa75249625dd0f27bf085409a26df8.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">sťôl</h3>
+          <p class="product-price">€199.99</p>
+        </a>
+
+        <!-- PRODUKT 10 -->
+        <a href="pillow.html" class="product-card">
+          <img src="https://www.architectureartdesigns.com/wp-content/uploads/2018/03/renaissance-feather-down-pillow-RHR-108_xlrg.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">vankúše</h3>
+          <p class="product-price">€4.99</p>
+        </a>
+
+        <!-- PRODUKT 11 -->
+        <a href="tapeta.html" class="product-card">
+          <img src="https://www.decotrend.sk/uploads/images/product/tapety-na-stenu-mapa-sveta-29162_006.jpg.large.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name"> tapeta na sťenu</h3>
+          <p class="product-price">€5</p>
+        </a>
+
+        <!-- PRODUKT 12 -->
+        <a href="paplon.html" class="product-card">
+          <img src="https://newtex.sk/wp-content/uploads/2022/07/paplon-zimny-biely-150-kilogram.jpg" alt="Biela posteľ" class="product-image">
+          <h3 class="product-name">paplón</h3>
+          <p class="product-price">€50.99</p>
+        </a>
+
+       
+
+
+      </div>
+    </section>
+  </main>
+
+  <!-- PÄTA -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-contact">
+        <p>Pre otázky ma kontaktuj na:</p>
+        <a href="mailto:adventuresmerch@gmail.com">zenkesupport@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2025 zenke
+    </div>
+  </footer>
+</body>
+</html>
